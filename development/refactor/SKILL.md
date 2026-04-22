@@ -19,7 +19,7 @@ Before touching anything:
 
 ### 2. Agree on the goal
 
-Discuss with the user:
+Confirm with the user when scope, priorities, or the desired end state are unclear:
 - What problem does the current code cause? (hard to read, hard to test, too slow, too coupled)
 - What's the desired end state?
 - What's out of scope?
@@ -39,7 +39,7 @@ Never take a step you can't reverse with Ctrl+Z if the tests go red.
 
 ### 4. Commit at each stable point
 
-One logical change per commit:
+If commits are part of the workflow, prefer one logical change per commit:
 - `rename: foo → fooBar`
 - `extract: parseConfig from loadSettings`
 - `move: helpers to utils/string.ts`
@@ -100,7 +100,7 @@ Three occurrences of the same pattern warrant extraction. Two is coincidence. On
 
 ```
 [ ] Tests are green before starting
-[ ] Goal is clearly defined and agreed with user
+[ ] Goal is clearly defined
 [ ] Each step leaves tests green
 [ ] No behavior changes mixed in
 [ ] Commits are small and descriptive
