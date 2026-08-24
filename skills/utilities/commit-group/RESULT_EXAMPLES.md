@@ -148,3 +148,49 @@ git commit -m "feat(search): add query highlighting"
 git add src/search/__tests__/highlight.test.ts
 git commit -m "test(search): add query highlight coverage"
 ```
+
+## Example 4
+
+### Prompt
+
+```text
+Group changes in this monorepo. apps/api and apps/web are separate git repositories, so do not use api or web as commit scopes.
+```
+
+### Without Skill
+
+```text
+Make one API commit and one web commit:
+
+feat(api): update checkout behavior
+fix(web): refresh checkout UI
+```
+
+### With `commit-group`
+
+```text
+Group 1: `feat(checkout): validate promotion eligibility`
+
+Repository: apps/api
+
+Files to stage:
+git -C apps/api add src/checkout/promotion.service.ts src/checkout/promotion.controller.ts
+
+Why together: These files implement the same checkout-domain eligibility rule inside the API repository.
+
+Group 2: `fix(checkout): show expired promotion state`
+
+Repository: apps/web
+
+Files to stage:
+git -C apps/web add src/features/checkout/PromotionBanner.tsx src/features/checkout/PromotionSummary.tsx
+
+Why together: These files update one checkout UI state inside the web repository.
+
+Commands:
+git -C apps/api add src/checkout/promotion.service.ts src/checkout/promotion.controller.ts
+git -C apps/api commit -m "feat(checkout): validate promotion eligibility"
+
+git -C apps/web add src/features/checkout/PromotionBanner.tsx src/features/checkout/PromotionSummary.tsx
+git -C apps/web commit -m "fix(checkout): show expired promotion state"
+```

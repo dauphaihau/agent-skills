@@ -29,7 +29,8 @@ description: Create new agent skills with proper structure, progressive disclosu
 skill-name/
 ├── SKILL.md           # Main instructions (required)
 ├── REFERENCE.md       # Detailed docs (if needed)
-├── EXAMPLES.md        # Usage examples (if needed)
+├── PROMPT_EXAMPLES.md # Example user prompts (if needed)
+├── RESULT_EXAMPLES.md # Example outputs or outcomes (if needed)
 └── scripts/           # Utility scripts (if needed)
     └── helper.js
 ```
